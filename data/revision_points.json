@@ -1,0 +1,1873 @@
+{
+  "courseTitle": "ISR Revision Points",
+  "courseSubtitle": "Rapid Exam Cheat Sheet (Units I–VI)",
+  "totalTopics": 43,
+  "units": [
+    {
+      "id": "unit-1",
+      "roman": "Unit I",
+      "title": "Introduction to Information Retrieval",
+      "accent": "#38bdf8",
+      "topics": [
+        {
+          "num": "01",
+          "title": "IR System Architecture & Pipeline",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Document Side (Offline)",
+              "steps": [
+                "Document Collection",
+                "Document Processing (Tokenization, Stop-Word Removal, Stemming / Lemma)",
+                "Index Construction / Indexing",
+                "Inverted Index"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Query Side (Online)",
+              "steps": [
+                "User Query",
+                "Query Processing (Tokenization, Normalization)"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Retrieval & Output",
+              "steps": [
+                "Matching / Retrieval Model",
+                "Ranking of Documents",
+                "Search Results / Retrieved Docs"
+              ]
+            }
+          ],
+          "id": "unit-1--01-ir-system-architecture-pipeline",
+          "plain": "Unit I Introduction to Information Retrieval IR System Architecture & Pipeline Document Side (Offline) Document Collection Document Processing (Tokenization, Stop-Word Removal, Stemming / Lemma) Index Construction / Indexing Inverted Index Query Side (Online) User Query Query Processing (Tokenization, Normalization) Retrieval & Output Matching / Retrieval Model Ranking of Documents Search Results / Retrieved Docs"
+        },
+        {
+          "num": "02",
+          "title": "Information Retrieval (IR) vs. Data Retrieval",
+          "blocks": [
+            {
+              "kind": "table",
+              "label": "Key Differences (10 Basis Points)",
+              "headers": [
+                "Basis",
+                "Information Retrieval (IR)",
+                "Data Retrieval (DR)"
+              ],
+              "rows": [
+                [
+                  "Meaning",
+                  "Relevant info / documents",
+                  "Exact data / DB / structured storage"
+                ],
+                [
+                  "Data Type",
+                  "Unstructured / semi-structured",
+                  "Structured data"
+                ],
+                [
+                  "Query",
+                  "Natural language",
+                  "Formal queries (SQL)"
+                ],
+                [
+                  "Matching",
+                  "Relevance / similarity / keywords / meaning",
+                  "Exact conditions / values"
+                ],
+                [
+                  "Result",
+                  "Partially relevant documents",
+                  "Exact matching records"
+                ],
+                [
+                  "Ranking",
+                  "Ranked by relevance",
+                  "Not ranked by relevance"
+                ],
+                [
+                  "Precision",
+                  "Exact match not required",
+                  "Exact match usually required"
+                ],
+                [
+                  "Examples",
+                  "Google Search / search engines",
+                  "SQL (MySQL / Oracle / PostgreSQL)"
+                ],
+                [
+                  "Main Objective",
+                  "Most relevant information",
+                  "Required data / records"
+                ],
+                [
+                  "Evaluation",
+                  "Precision / Recall / F1-score",
+                  "Correctness / Execution time / Completeness"
+                ]
+              ]
+            }
+          ],
+          "id": "unit-1--02-information-retrieval-ir-vs-data-retrieval",
+          "plain": "Unit I Introduction to Information Retrieval Information Retrieval (IR) vs. Data Retrieval Key Differences (10 Basis Points) Basis Information Retrieval (IR) Data Retrieval (DR) Meaning Relevant info / documents Exact data / DB / structured storage Data Type Unstructured / semi-structured Structured data Query Natural language Formal queries (SQL) Matching Relevance / similarity / keywords / meaning Exact conditions / values Result Partially relevant documents Exact matching records Ranking Ranked by relevance Not ranked by relevance Precision Exact match not required Exact match usually required Examples Google Search / search engines SQL (MySQL / Oracle / PostgreSQL) Main Objective Most relevant information Required data / records Evaluation Precision / Recall / F1-score Correctness / Execution time / Completeness"
+        },
+        {
+          "num": "03",
+          "title": "Text Pre-Processing in IR",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Pipeline Process",
+              "steps": [
+                "Raw Text",
+                "Tokenization (Individual words / tokens)",
+                "Stop-Word Removal (Remove common words)",
+                "Stemming / Lemmatization (Base / normalized words)",
+                "Processed Text",
+                "Information Retrieval"
+              ]
+            }
+          ],
+          "id": "unit-1--03-text-pre-processing-in-ir",
+          "plain": "Unit I Introduction to Information Retrieval Text Pre-Processing in IR Pipeline Process Raw Text Tokenization (Individual words / tokens) Stop-Word Removal (Remove common words) Stemming / Lemmatization (Base / normalized words) Processed Text Information Retrieval"
+        },
+        {
+          "num": "04",
+          "title": "TF-IDF Weighting with Formula",
+          "blocks": [
+            {
+              "kind": "formulas",
+              "label": "Core Formulas",
+              "items": [
+                {
+                  "name": "TF(t, d)",
+                  "tex": "\\text{TF}(t, d) = \\frac{\\text{Number of times term } t \\text{ appears in } d}{\\text{Total terms in } d}"
+                },
+                {
+                  "name": "IDF(t)",
+                  "tex": "\\text{IDF}(t) = \\log\\!\\left(\\frac{N}{\\text{df}(t)}\\right)"
+                },
+                {
+                  "name": "TF-IDF(t, d)",
+                  "tex": "\\text{TF-IDF}(t, d) = \\text{TF}(t, d) \\times \\text{IDF}(t)"
+                }
+              ]
+            }
+          ],
+          "id": "unit-1--04-tf-idf-weighting-with-formula",
+          "plain": "Unit I Introduction to Information Retrieval TF-IDF Weighting with Formula Core Formulas TF(t, d) \\text{TF}(t, d) = \\frac{\\text{Number of times term } t \\text{ appears in } d}{\\text{Total terms in } d} IDF(t) \\text{IDF}(t) = \\log\\!\\left(\\frac{N}{\\text{df}(t)}\\right) TF-IDF(t, d) \\text{TF-IDF}(t, d) = \\text{TF}(t, d) \\times \\text{IDF}(t)"
+        },
+        {
+          "num": "05",
+          "title": "Similarity Measures & Document Clustering",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Similarity Measures",
+              "items": [
+                "Cosine Similarity",
+                "Jaccard Similarity",
+                "Dice Similarity",
+                "Euclidean Distance",
+                "Manhattan Distance"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Document Clustering Process",
+              "steps": [
+                "Document Collection",
+                "Text Pre-Processing",
+                "Document Representation (TF-IDF / Embeddings)",
+                "Similarity Measure",
+                "Clustering Algorithm",
+                "Document Clusters",
+                "Search / Organization / Recommendation"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Clustering Algorithms",
+              "items": [
+                "K-Means",
+                "Hierarchical",
+                "DBSCAN"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Applications",
+              "items": [
+                "Search result organization",
+                "Document organization",
+                "Article classification",
+                "Query clustering",
+                "Duplicate detection",
+                "Recommendation systems"
+              ]
+            }
+          ],
+          "id": "unit-1--05-similarity-measures-document-clustering",
+          "plain": "Unit I Introduction to Information Retrieval Similarity Measures & Document Clustering Similarity Measures Cosine Similarity Jaccard Similarity Dice Similarity Euclidean Distance Manhattan Distance Document Clustering Process Document Collection Text Pre-Processing Document Representation (TF-IDF / Embeddings) Similarity Measure Clustering Algorithm Document Clusters Search / Organization / Recommendation Clustering Algorithms K-Means Hierarchical DBSCAN Applications Search result organization Document organization Article classification Query clustering Duplicate detection Recommendation systems"
+        },
+        {
+          "num": "06",
+          "title": "Neural Text Representation & Word Embeddings",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Word Embeddings Pipeline",
+              "steps": [
+                "Large Text Corpus",
+                "Text Pre-Processing",
+                "Neural Embedding Model (Word2Vec / GloVe / FastText)",
+                "Dense Word Vectors",
+                "Similarity / Classification",
+                "NLP / IR Applications"
+              ]
+            },
+            {
+              "kind": "table",
+              "label": "Word2Vec vs. GloVe vs. FastText",
+              "headers": [
+                "Feature",
+                "Word2Vec",
+                "GloVe",
+                "FastText"
+              ],
+              "rows": [
+                [
+                  "Main Idea",
+                  "Predict local context / target",
+                  "Global co-occurrence factorization",
+                  "Subword character n-gram vectors"
+                ],
+                [
+                  "Approach",
+                  "Predictive (shallow NN)",
+                  "Count-based matrix factorization",
+                  "Predictive + subword decomposition"
+                ],
+                [
+                  "Context",
+                  "Local sliding window",
+                  "Global corpus word-word counts",
+                  "Local window + internal subwords"
+                ],
+                [
+                  "Handles Rare Words",
+                  "Moderate (Skip-gram helps)",
+                  "Good via global counts",
+                  "Strong (shares subwords)"
+                ],
+                [
+                  "OOV Words",
+                  "Cannot handle unseen words",
+                  "Cannot handle unseen words",
+                  "Handles OOV via char n-grams"
+                ],
+                [
+                  "Morphology",
+                  "Ignored (whole word unit)",
+                  "Ignored (whole word unit)",
+                  "Captured via prefixes/suffixes"
+                ],
+                [
+                  "Main Architectures",
+                  "CBOW & Skip-Gram",
+                  "Weighted log-bilinear regression",
+                  "CBOW / Skip-Gram + n-grams"
+                ],
+                [
+                  "Typical Strength",
+                  "Fast semantic analogies",
+                  "Captures global statistics",
+                  "Morphology, typos & rare/OOV terms"
+                ]
+              ]
+            }
+          ],
+          "id": "unit-1--06-neural-text-representation-word-embeddings",
+          "plain": "Unit I Introduction to Information Retrieval Neural Text Representation & Word Embeddings Word Embeddings Pipeline Large Text Corpus Text Pre-Processing Neural Embedding Model (Word2Vec / GloVe / FastText) Dense Word Vectors Similarity / Classification NLP / IR Applications Word2Vec vs. GloVe vs. FastText Feature Word2Vec GloVe FastText Main Idea Predict local context / target Global co-occurrence factorization Subword character n-gram vectors Approach Predictive (shallow NN) Count-based matrix factorization Predictive + subword decomposition Context Local sliding window Global corpus word-word counts Local window + internal subwords Handles Rare Words Moderate (Skip-gram helps) Good via global counts Strong (shares subwords) OOV Words Cannot handle unseen words Cannot handle unseen words Handles OOV via char n-grams Morphology Ignored (whole word unit) Ignored (whole word unit) Captured via prefixes/suffixes Main Architectures CBOW & Skip-Gram Weighted log-bilinear regression CBOW / Skip-Gram + n-grams Typical Strength Fast semantic analogies Captures global statistics Morphology, typos & rare/OOV terms"
+        },
+        {
+          "num": "07",
+          "title": "Semantic Similarity in IR",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Methods",
+              "items": [
+                "Word embeddings (Word2Vec, GloVe, FastText)",
+                "Sentence and document embeddings",
+                "Transformer-based models"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Importance",
+              "items": [
+                "Improves search relevance",
+                "Handles synonyms",
+                "Handles different word forms",
+                "Improves query expansion",
+                "Handles natural-language queries",
+                "Improves question answering",
+                "Helps document clustering"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Semantic Similarity Process",
+              "steps": [
+                "User Query",
+                "Query Embedding",
+                "Compare with Document Vectors",
+                "Similarity Score",
+                "Rank Results",
+                "Relevant Documents"
+              ]
+            }
+          ],
+          "id": "unit-1--07-semantic-similarity-in-ir",
+          "plain": "Unit I Introduction to Information Retrieval Semantic Similarity in IR Methods Word embeddings (Word2Vec, GloVe, FastText) Sentence and document embeddings Transformer-based models Importance Improves search relevance Handles synonyms Handles different word forms Improves query expansion Handles natural-language queries Improves question answering Helps document clustering Semantic Similarity Process User Query Query Embedding Compare with Document Vectors Similarity Score Rank Results Relevant Documents"
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "roman": "Unit II",
+      "title": "Indexing, Compression & Hashing",
+      "accent": "#34d399",
+      "topics": [
+        {
+          "num": "01",
+          "title": "Inverted Index",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Process",
+              "steps": [
+                "Document Collection",
+                "Text Processing (Tokenization, Case Folding, Stop-Word Removal, Stemming / Lemmatization)",
+                "Term Identification",
+                "Create Postings Lists",
+                "Query Processing"
+              ]
+            },
+            {
+              "kind": "pros",
+              "label": "Pros",
+              "items": [
+                "Fast searching",
+                "Efficient Boolean queries (AND / OR / NOT)",
+                "Scalable",
+                "Supports ranking (TF-IDF)",
+                "Supports phrase searching",
+                "Reduces search time"
+              ]
+            },
+            {
+              "kind": "cons",
+              "label": "Cons",
+              "items": [
+                "Storage requirement",
+                "Index construction cost",
+                "Updating the index",
+                "Preprocessing dependency",
+                "Complex implementation"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Applications",
+              "items": [
+                "Search engines",
+                "Digital libraries",
+                "Document retrieval systems",
+                "E-commerce search",
+                "Enterprise search systems",
+                "Database search systems",
+                "Text mining applications"
+              ]
+            }
+          ],
+          "id": "unit-2--01-inverted-index",
+          "plain": "Unit II Indexing, Compression & Hashing Inverted Index Process Document Collection Text Processing (Tokenization, Case Folding, Stop-Word Removal, Stemming / Lemmatization) Term Identification Create Postings Lists Query Processing Pros Fast searching Efficient Boolean queries (AND / OR / NOT) Scalable Supports ranking (TF-IDF) Supports phrase searching Reduces search time Cons Storage requirement Index construction cost Updating the index Preprocessing dependency Complex implementation Applications Search engines Digital libraries Document retrieval systems E-commerce search Enterprise search systems Database search systems Text mining applications"
+        },
+        {
+          "num": "02",
+          "title": "Positional Index",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Process",
+              "steps": [
+                "Tokenization",
+                "Assign Positions",
+                "Build the Index",
+                "Process the Query"
+              ]
+            },
+            {
+              "kind": "pros",
+              "label": "Pros",
+              "items": [
+                "Supports phrase queries",
+                "Supports proximity searches",
+                "Improves search accuracy",
+                "Useful for ranking",
+                "Supports advanced search operations (phrase matching, NEAR queries)"
+              ]
+            },
+            {
+              "kind": "cons",
+              "label": "Cons",
+              "items": [
+                "Requires more storage",
+                "Index construction is more complex",
+                "Updating the index requires additional processing",
+                "Searching requires processing positional information"
+              ]
+            }
+          ],
+          "id": "unit-2--02-positional-index",
+          "plain": "Unit II Indexing, Compression & Hashing Positional Index Process Tokenization Assign Positions Build the Index Process the Query Pros Supports phrase queries Supports proximity searches Improves search accuracy Useful for ranking Supports advanced search operations (phrase matching, NEAR queries) Cons Requires more storage Index construction is more complex Updating the index requires additional processing Searching requires processing positional information"
+        },
+        {
+          "num": "03",
+          "title": "Index Compression",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Dictionary Compression",
+              "items": [
+                "String compression (shared prefix)",
+                "Front coding (sorted terms: shared prefix + differing suffixes)"
+              ]
+            },
+            {
+              "kind": "formulas",
+              "label": "Postings List Compression — Gap Encoding",
+              "items": [
+                {
+                  "name": "d-Gap Formula",
+                  "tex": "g_1 = d_1, \\qquad g_i = d_i - d_{i-1}"
+                }
+              ]
+            },
+            {
+              "kind": "pros",
+              "label": "Variable-Byte (VB) Encoding (Variable bytes per integer)",
+              "items": [
+                "Simple to implement",
+                "Fast encoding and decoding",
+                "Good for postings lists",
+                "Reduces storage requirements"
+              ]
+            },
+            {
+              "kind": "pros",
+              "label": "Elias Gamma Encoding — Pros (Bit-level: length + binary offset)",
+              "items": [
+                "Good compression for small integers",
+                "Useful for gap-encoded postings",
+                "Better than fixed-length encoding"
+              ]
+            },
+            {
+              "kind": "cons",
+              "label": "Elias Gamma Encoding — Cons",
+              "items": [
+                "Higher encoding/decoding compute cost than VB"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Elias Delta Encoding",
+              "items": [
+                "Bit-level code encoding length using Gamma + binary offset (optimal for very large integers)"
+              ]
+            },
+            {
+              "kind": "pros",
+              "label": "Overall Compression Pros",
+              "items": [
+                "Reduces storage space",
+                "Improves memory utilization",
+                "Reduces disk I/O",
+                "Improves query processing speed",
+                "Allows larger indexes in memory",
+                "Makes large-scale search engines more efficient"
+              ]
+            }
+          ],
+          "id": "unit-2--03-index-compression",
+          "plain": "Unit II Indexing, Compression & Hashing Index Compression Dictionary Compression String compression (shared prefix) Front coding (sorted terms: shared prefix + differing suffixes) Postings List Compression — Gap Encoding d-Gap Formula g_1 = d_1, \\qquad g_i = d_i - d_{i-1} Variable-Byte (VB) Encoding (Variable bytes per integer) Simple to implement Fast encoding and decoding Good for postings lists Reduces storage requirements Elias Gamma Encoding — Pros (Bit-level: length + binary offset) Good compression for small integers Useful for gap-encoded postings Better than fixed-length encoding Elias Gamma Encoding — Cons Higher encoding/decoding compute cost than VB Elias Delta Encoding Bit-level code encoding length using Gamma + binary offset (optimal for very large integers) Overall Compression Pros Reduces storage space Improves memory utilization Reduces disk I/O Improves query processing speed Allows larger indexes in memory Makes large-scale search engines more efficient"
+        },
+        {
+          "num": "04",
+          "title": "Hashing in Information Retrieval",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Roles",
+              "items": [
+                "Fast term lookup",
+                "Fast dictionary searching (search / insert / delete)",
+                "Faster index construction",
+                "Duplicate detection",
+                "Mapping terms to postings"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Collision Handling",
+              "items": [
+                "Separate chaining",
+                "Linear probing",
+                "Quadratic probing"
+              ]
+            },
+            {
+              "kind": "pros",
+              "label": "Pros",
+              "items": [
+                "Fast lookup (~O(1))",
+                "Fast insertion",
+                "Efficient dictionary management",
+                "Fast duplicate detection",
+                "Simple implementation",
+                "Useful during index construction"
+              ]
+            },
+            {
+              "kind": "cons",
+              "label": "Cons",
+              "items": [
+                "Collisions can occur",
+                "Poor hash function increases collisions",
+                "Additional memory required",
+                "Does not maintain sorted order",
+                "Resizing required",
+                "Less suitable for ordered traversal"
+              ]
+            }
+          ],
+          "id": "unit-2--04-hashing-in-information-retrieval",
+          "plain": "Unit II Indexing, Compression & Hashing Hashing in Information Retrieval Roles Fast term lookup Fast dictionary searching (search / insert / delete) Faster index construction Duplicate detection Mapping terms to postings Collision Handling Separate chaining Linear probing Quadratic probing Pros Fast lookup (~O(1)) Fast insertion Efficient dictionary management Fast duplicate detection Simple implementation Useful during index construction Cons Collisions can occur Poor hash function increases collisions Additional memory required Does not maintain sorted order Resizing required Less suitable for ordered traversal"
+        }
+      ]
+    },
+    {
+      "id": "unit-3",
+      "roman": "Unit III",
+      "title": "Query Processing & Intelligent Search",
+      "accent": "#a78bfa",
+      "topics": [
+        {
+          "num": "01",
+          "title": "Query Expansion",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Techniques",
+              "items": [
+                "Synonym-based",
+                "Thesaurus-based",
+                "Relevance feedback",
+                "Pseudo-relevance feedback",
+                "User search history",
+                "Ontology-based",
+                "Semantic expansion"
+              ]
+            },
+            {
+              "kind": "pros",
+              "label": "Pros",
+              "items": [
+                "Improves recall",
+                "Handles vocabulary mismatch",
+                "Improves search results",
+                "Helps ambiguous queries",
+                "Reduces user effort",
+                "Useful in specialized domains"
+              ]
+            },
+            {
+              "kind": "cons",
+              "label": "Cons",
+              "items": [
+                "Query drift",
+                "Reduced precision",
+                "Ambiguity",
+                "Computational cost",
+                "Requires knowledge resources",
+                "Incorrect expansion terms"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Process",
+              "steps": [
+                "User Query",
+                "Analyze Query Terms",
+                "Find Related Terms",
+                "Expanded Query",
+                "Search System",
+                "Retrieved Docs"
+              ]
+            }
+          ],
+          "id": "unit-3--01-query-expansion",
+          "plain": "Unit III Query Processing & Intelligent Search Query Expansion Techniques Synonym-based Thesaurus-based Relevance feedback Pseudo-relevance feedback User search history Ontology-based Semantic expansion Pros Improves recall Handles vocabulary mismatch Improves search results Helps ambiguous queries Reduces user effort Useful in specialized domains Cons Query drift Reduced precision Ambiguity Computational cost Requires knowledge resources Incorrect expansion terms Process User Query Analyze Query Terms Find Related Terms Expanded Query Search System Retrieved Docs"
+        },
+        {
+          "num": "02",
+          "title": "Relevance Feedback",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Types",
+              "items": [
+                "Explicit",
+                "Implicit",
+                "Pseudo (Blind)"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Rocchio Working",
+              "steps": [
+                "Submit Query",
+                "Retrieve Docs",
+                "Collect Feedback",
+                "Calculate Relevant Doc Centroid",
+                "Calculate Non-Relevant Doc Centroid",
+                "Modify the Query",
+                "Perform Search Again"
+              ]
+            },
+            {
+              "kind": "pros",
+              "label": "Pros",
+              "items": [
+                "Improves precision & recall",
+                "Resolves vocabulary mismatch",
+                "Understands user intent",
+                "Reduces irrelevant results",
+                "Provides personalized search"
+              ]
+            },
+            {
+              "kind": "cons",
+              "label": "Cons",
+              "items": [
+                "Requires user feedback",
+                "Query drift risk",
+                "Not ideal for short queries",
+                "Assumes vector representation",
+                "Quality depends on feedback"
+              ]
+            }
+          ],
+          "id": "unit-3--02-relevance-feedback",
+          "plain": "Unit III Query Processing & Intelligent Search Relevance Feedback Types Explicit Implicit Pseudo (Blind) Rocchio Working Submit Query Retrieve Docs Collect Feedback Calculate Relevant Doc Centroid Calculate Non-Relevant Doc Centroid Modify the Query Perform Search Again Pros Improves precision & recall Resolves vocabulary mismatch Understands user intent Reduces irrelevant results Provides personalized search Cons Requires user feedback Query drift risk Not ideal for short queries Assumes vector representation Quality depends on feedback"
+        },
+        {
+          "num": "03",
+          "title": "Query Optimization",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Techniques",
+              "items": [
+                "Query expansion",
+                "Stop-word removal",
+                "Stemming",
+                "Lemmatization",
+                "Spell correction",
+                "Relevance feedback",
+                "Query term weighting",
+                "Boolean query optimization",
+                "Phrase searching",
+                "Index optimization"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Working",
+              "steps": [
+                "Stop-Word Removal",
+                "Normalize Terms",
+                "Expand Terms",
+                "Apply Term Weighting",
+                "Search Inverted Index",
+                "Rank Results"
+              ]
+            },
+            {
+              "kind": "pros",
+              "label": "Pros",
+              "items": [
+                "Reduces search time",
+                "Reduces compute cost",
+                "Improves precision",
+                "Improves recall",
+                "Reduces irrelevant results"
+              ]
+            }
+          ],
+          "id": "unit-3--03-query-optimization",
+          "plain": "Unit III Query Processing & Intelligent Search Query Optimization Techniques Query expansion Stop-word removal Stemming Lemmatization Spell correction Relevance feedback Query term weighting Boolean query optimization Phrase searching Index optimization Working Stop-Word Removal Normalize Terms Expand Terms Apply Term Weighting Search Inverted Index Rank Results Pros Reduces search time Reduces compute cost Improves precision Improves recall Reduces irrelevant results"
+        },
+        {
+          "num": "04",
+          "title": "Pattern Queries",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Types",
+              "items": [
+                "Wildcard queries",
+                "Regular Expression (RegEx) queries",
+                "Fuzzy queries",
+                "Structural queries",
+                "Keyword queries"
+              ]
+            }
+          ],
+          "id": "unit-3--04-pattern-queries",
+          "plain": "Unit III Query Processing & Intelligent Search Pattern Queries Types Wildcard queries Regular Expression (RegEx) queries Fuzzy queries Structural queries Keyword queries"
+        },
+        {
+          "num": "05",
+          "title": "CLIR (Cross-Language Information Retrieval)",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Architecture",
+              "steps": [
+                "User Query",
+                "Query Processing",
+                "Language Identification",
+                "Query Translation",
+                "Target-Language Query",
+                "Search Index",
+                "Retrieve Docs",
+                "Rank Relevant Results",
+                "Result to User"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Techniques",
+              "items": [
+                "Machine translation",
+                "Dictionary-based translation",
+                "Multilingual ontology",
+                "Neural translation"
+              ]
+            }
+          ],
+          "id": "unit-3--05-clir-cross-language-information-retrieval",
+          "plain": "Unit III Query Processing & Intelligent Search CLIR (Cross-Language Information Retrieval) Architecture User Query Query Processing Language Identification Query Translation Target-Language Query Search Index Retrieve Docs Rank Relevant Results Result to User Techniques Machine translation Dictionary-based translation Multilingual ontology Neural translation"
+        },
+        {
+          "num": "06",
+          "title": "Conversational Search",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Characteristics",
+              "items": [
+                "Context awareness",
+                "Natural language interaction",
+                "Multi-turn interaction",
+                "Intent understanding",
+                "Clarification"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Working",
+              "steps": [
+                "User Query",
+                "Analyze Query",
+                "Use Conversation History",
+                "Reformulate Query",
+                "Retrieve Info",
+                "Generate Response"
+              ]
+            }
+          ],
+          "id": "unit-3--06-conversational-search",
+          "plain": "Unit III Query Processing & Intelligent Search Conversational Search Characteristics Context awareness Natural language interaction Multi-turn interaction Intent understanding Clarification Working User Query Analyze Query Use Conversation History Reformulate Query Retrieve Info Generate Response"
+        },
+        {
+          "num": "07",
+          "title": "Voice-Based Search",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Architecture",
+              "steps": [
+                "User Speech",
+                "Speech Capture",
+                "Speech-to-Text (ASR)",
+                "Query Processing",
+                "Information Retrieval",
+                "Ranking",
+                "Response Generation",
+                "User Response"
+              ]
+            }
+          ],
+          "id": "unit-3--07-voice-based-search",
+          "plain": "Unit III Query Processing & Intelligent Search Voice-Based Search Architecture User Speech Speech Capture Speech-to-Text (ASR) Query Processing Information Retrieval Ranking Response Generation User Response"
+        },
+        {
+          "num": "08",
+          "title": "Question Answering (QA)",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Architecture",
+              "steps": [
+                "Question Input",
+                "Question Processing",
+                "Question Classification",
+                "Query Reformulation",
+                "Information Retrieval",
+                "Candidate Answer Extraction",
+                "Answer Ranking",
+                "Answer Generation"
+              ]
+            }
+          ],
+          "id": "unit-3--08-question-answering-qa",
+          "plain": "Unit III Query Processing & Intelligent Search Question Answering (QA) Architecture Question Input Question Processing Question Classification Query Reformulation Information Retrieval Candidate Answer Extraction Answer Ranking Answer Generation"
+        }
+      ]
+    },
+    {
+      "id": "unit-4",
+      "roman": "Unit IV",
+      "title": "Evaluation, UX & Human-Centered Retrieval",
+      "accent": "#818cf8",
+      "topics": [
+        {
+          "num": "01",
+          "title": "Search Interface & UX Design",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Components",
+              "items": [
+                "Search box",
+                "Search button",
+                "Suggestions",
+                "Filters",
+                "Sorting",
+                "Query refinement tool",
+                "Result preview"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Design Principles",
+              "items": [
+                "Simplicity",
+                "Clarity",
+                "Autocomplete",
+                "Spelling correction",
+                "Filters",
+                "Feedback",
+                "Transparency",
+                "Consistency",
+                "Accessibility",
+                "Responsive design",
+                "Error tolerance"
+              ]
+            }
+          ],
+          "id": "unit-4--01-search-interface-ux-design",
+          "plain": "Unit IV Evaluation, UX & Human-Centered Retrieval Search Interface & UX Design Components Search box Search button Suggestions Filters Sorting Query refinement tool Result preview Design Principles Simplicity Clarity Autocomplete Spelling correction Filters Feedback Transparency Consistency Accessibility Responsive design Error tolerance"
+        },
+        {
+          "num": "02",
+          "title": "Behavioral Analytics & Signals",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Important Behavioral Signals",
+              "items": [
+                "Clicks",
+                "Dwell time",
+                "Query reformulation",
+                "Scrolling",
+                "Search abandonment",
+                "Repeated searches",
+                "Session duration"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "How It Improves Search",
+              "items": [
+                "Ranking improvement",
+                "Query understanding",
+                "Personalization",
+                "Query suggestions",
+                "Detecting poor search results"
+              ]
+            }
+          ],
+          "id": "unit-4--02-behavioral-analytics-signals",
+          "plain": "Unit IV Evaluation, UX & Human-Centered Retrieval Behavioral Analytics & Signals Important Behavioral Signals Clicks Dwell time Query reformulation Scrolling Search abandonment Repeated searches Session duration How It Improves Search Ranking improvement Query understanding Personalization Query suggestions Detecting poor search results"
+        },
+        {
+          "num": "03",
+          "title": "Personalization & User Modeling",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Information Used for User Modeling",
+              "items": [
+                "Search history",
+                "Dwell time",
+                "User preferences",
+                "Context",
+                "Demographics"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Types of User Models",
+              "items": [
+                "Static user model",
+                "Dynamic user model",
+                "Short-term user model",
+                "Long-term user model"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "How Personalization Works",
+              "steps": [
+                "Collect User Information",
+                "Build User Model",
+                "Personalize Ranking",
+                "Present Personalized Results"
+              ]
+            }
+          ],
+          "id": "unit-4--03-personalization-user-modeling",
+          "plain": "Unit IV Evaluation, UX & Human-Centered Retrieval Personalization & User Modeling Information Used for User Modeling Search history Dwell time User preferences Context Demographics Types of User Models Static user model Dynamic user model Short-term user model Long-term user model How Personalization Works Collect User Information Build User Model Personalize Ranking Present Personalized Results"
+        },
+        {
+          "num": "04",
+          "title": "Trust and Transparency in Search Results",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Core Aspects",
+              "items": [
+                "Explainability in search",
+                "Source information",
+                "Ranking transparency"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Important Principles",
+              "items": [
+                "Source info",
+                "Explainability",
+                "Ranking transparency",
+                "Evidence",
+                "Clear uncertainty"
+              ]
+            }
+          ],
+          "id": "unit-4--04-trust-and-transparency-in-search-results",
+          "plain": "Unit IV Evaluation, UX & Human-Centered Retrieval Trust and Transparency in Search Results Core Aspects Explainability in search Source information Ranking transparency Important Principles Source info Explainability Ranking transparency Evidence Clear uncertainty"
+        },
+        {
+          "num": "05",
+          "title": "User-Centric Evaluation & Search UX",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Important User-Centric Factors",
+              "items": [
+                "User satisfaction",
+                "Task success",
+                "Search time",
+                "User effort",
+                "Click behaviour"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "User-Centric Evaluation Methods",
+              "items": [
+                "User survey",
+                "User interview",
+                "A/B testing",
+                "Log analysis",
+                "Think-aloud metrics"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Evaluation Metrics",
+              "items": [
+                "Task success rate",
+                "Search time",
+                "Number of queries",
+                "Click count",
+                "Session duration",
+                "Abandonment rate",
+                "Query reformulation rate"
+              ]
+            },
+            {
+              "kind": "pros",
+              "label": "Advantages",
+              "items": [
+                "Measures real user experience",
+                "Identifies usability problems",
+                "Measures task completion",
+                "Helps improve search UI"
+              ]
+            }
+          ],
+          "id": "unit-4--05-user-centric-evaluation-search-ux",
+          "plain": "Unit IV Evaluation, UX & Human-Centered Retrieval User-Centric Evaluation & Search UX Important User-Centric Factors User satisfaction Task success Search time User effort Click behaviour User-Centric Evaluation Methods User survey User interview A/B testing Log analysis Think-aloud metrics Evaluation Metrics Task success rate Search time Number of queries Click count Session duration Abandonment rate Query reformulation rate Advantages Measures real user experience Identifies usability problems Measures task completion Helps improve search UI"
+        }
+      ]
+    },
+    {
+      "id": "unit-5",
+      "roman": "Unit V",
+      "title": "Web Search, Mining & Privacy-Aware Retrieval",
+      "accent": "#fbbf24",
+      "topics": [
+        {
+          "num": "01",
+          "title": "Search Engine Architecture",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Core Pipeline",
+              "steps": [
+                "Web Crawler",
+                "Indexing",
+                "Query Processing",
+                "Ranking",
+                "Search Results Display"
+              ]
+            }
+          ],
+          "id": "unit-5--01-search-engine-architecture",
+          "plain": "Unit V Web Search, Mining & Privacy-Aware Retrieval Search Engine Architecture Core Pipeline Web Crawler Indexing Query Processing Ranking Search Results Display"
+        },
+        {
+          "num": "02",
+          "title": "Web Crawler Architecture & Strategies",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Architecture of a Web Crawler",
+              "steps": [
+                "Seed URLs",
+                "URL Frontier / Queue",
+                "URL Scheduler",
+                "Downloader",
+                "Parser",
+                "Duplicate Elimination"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Crawling Strategies",
+              "items": [
+                "Breadth-first crawling",
+                "Depth-first crawling",
+                "Priority-based crawling",
+                "Focused crawling"
+              ]
+            },
+            {
+              "kind": "cons",
+              "label": "Challenges",
+              "items": [
+                "Vast scale of web",
+                "Duplicate content",
+                "Dynamic content",
+                "Spider traps",
+                "Server load",
+                "Content churn",
+                "Access barriers"
+              ]
+            }
+          ],
+          "id": "unit-5--02-web-crawler-architecture-strategies",
+          "plain": "Unit V Web Search, Mining & Privacy-Aware Retrieval Web Crawler Architecture & Strategies Architecture of a Web Crawler Seed URLs URL Frontier / Queue URL Scheduler Downloader Parser Duplicate Elimination Crawling Strategies Breadth-first crawling Depth-first crawling Priority-based crawling Focused crawling Challenges Vast scale of web Duplicate content Dynamic content Spider traps Server load Content churn Access barriers"
+        },
+        {
+          "num": "03",
+          "title": "PageRank and HITS Algorithms",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Key Stages",
+              "steps": [
+                "Graph Extraction",
+                "Matrix Construction",
+                "Iterative Score Propagation",
+                "Vector Normalization"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Working",
+              "steps": [
+                "Graph Initialization",
+                "Iterative Propagation",
+                "Normalization",
+                "Convergence Check",
+                "Output Generation",
+                "Result Integration"
+              ]
+            }
+          ],
+          "id": "unit-5--03-pagerank-and-hits-algorithms",
+          "plain": "Unit V Web Search, Mining & Privacy-Aware Retrieval PageRank and HITS Algorithms Key Stages Graph Extraction Matrix Construction Iterative Score Propagation Vector Normalization Working Graph Initialization Iterative Propagation Normalization Convergence Check Output Generation Result Integration"
+        },
+        {
+          "num": "04",
+          "title": "Web Mining (Content, Structure & Usage)",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Web Content Mining — Types",
+              "items": [
+                "Unstructured text",
+                "Multimedia data",
+                "Semi-structured / structured data"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Web Content Mining — Working",
+              "steps": [
+                "Data Collection",
+                "Data Extraction",
+                "Preprocessing",
+                "Pattern Discovery",
+                "Knowledge Output"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Web Structure Mining (Inter & Intra-Page Structure)",
+              "steps": [
+                "Graph Modeling",
+                "Link Extraction",
+                "Graph Analysis",
+                "Ranking",
+                "Authority Rank"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Web Usage Mining — Data Sources",
+              "items": [
+                "Web server logs",
+                "Client-side clickstreams",
+                "Sessions & cookies",
+                "User account profiles"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Web Usage Mining — Working",
+              "steps": [
+                "Data Collection",
+                "Data Cleaning",
+                "User & Session Identification",
+                "Pattern Discovery",
+                "Pattern Analysis"
+              ]
+            }
+          ],
+          "id": "unit-5--04-web-mining-content-structure-usage",
+          "plain": "Unit V Web Search, Mining & Privacy-Aware Retrieval Web Mining (Content, Structure & Usage) Web Content Mining — Types Unstructured text Multimedia data Semi-structured / structured data Web Content Mining — Working Data Collection Data Extraction Preprocessing Pattern Discovery Knowledge Output Web Structure Mining (Inter & Intra-Page Structure) Graph Modeling Link Extraction Graph Analysis Ranking Authority Rank Web Usage Mining — Data Sources Web server logs Client-side clickstreams Sessions & cookies User account profiles Web Usage Mining — Working Data Collection Data Cleaning User & Session Identification Pattern Discovery Pattern Analysis"
+        },
+        {
+          "num": "05",
+          "title": "SEO (Search Engine Optimization)",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Working",
+              "steps": [
+                "Web Crawling",
+                "Indexing",
+                "Ranking Algorithm",
+                "SERP Presentation"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Key SEO Signals",
+              "items": [
+                "Keywords",
+                "Backlinks",
+                "Content quality",
+                "Metadata"
+              ]
+            }
+          ],
+          "id": "unit-5--05-seo-search-engine-optimization",
+          "plain": "Unit V Web Search, Mining & Privacy-Aware Retrieval SEO (Search Engine Optimization) Working Web Crawling Indexing Ranking Algorithm SERP Presentation Key SEO Signals Keywords Backlinks Content quality Metadata"
+        },
+        {
+          "num": "06",
+          "title": "Web Spam",
+          "blocks": [
+            {
+              "kind": "mnemonic",
+              "label": "Memory Cue",
+              "code": "K · C · L · H · D",
+              "expansion": "Keyword stuffing · Cloaking · Link spam · Hidden text & links · Duplicate pages"
+            },
+            {
+              "kind": "tags",
+              "label": "Types of Web Spam",
+              "items": [
+                "Keyword stuffing",
+                "Cloaking",
+                "Link spam",
+                "Hidden text and links",
+                "Duplicate pages"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Techniques to Detect",
+              "items": [
+                "Content analysis",
+                "Link graph analysis",
+                "Machine learning",
+                "Behavioral analysis",
+                "Manual quality audits"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Techniques to Prevent",
+              "items": [
+                "Algorithmic filtering",
+                "Link devaluation",
+                "Canonicalization",
+                "Portals & alerts",
+                "Community reporting channels"
+              ]
+            }
+          ],
+          "id": "unit-5--06-web-spam",
+          "plain": "Unit V Web Search, Mining & Privacy-Aware Retrieval Web Spam Memory Cue K · C · L · H · D Keyword stuffing · Cloaking · Link spam · Hidden text & links · Duplicate pages Types of Web Spam Keyword stuffing Cloaking Link spam Hidden text and links Duplicate pages Techniques to Detect Content analysis Link graph analysis Machine learning Behavioral analysis Manual quality audits Techniques to Prevent Algorithmic filtering Link devaluation Canonicalization Portals & alerts Community reporting channels"
+        },
+        {
+          "num": "07",
+          "title": "Misinformation Retrieval & Detection",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Retrieval Working",
+              "steps": [
+                "Query Formation",
+                "Multi-Source Crawling",
+                "Candidate Filtering",
+                "Evidence Collection"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Misinformation Detection Pipeline",
+              "steps": [
+                "Claim Extraction",
+                "Source Reputation Evaluation",
+                "Evidence Verify & Stance Detection",
+                "Content & Style Analysis",
+                "Classification Label Output"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Key Tech to Identify Unreliable Info",
+              "items": [
+                "Fact-check database",
+                "NLP and stance detection",
+                "ML and DL classifiers",
+                "Source credibility & provenance analysis",
+                "Evidence-based retrieval",
+                "Multimedia & deepfake verification"
+              ]
+            },
+            {
+              "kind": "cons",
+              "label": "Challenges",
+              "items": [
+                "High information velocity",
+                "Massive scale and modality breadth",
+                "Context dependent",
+                "Breaking news problem",
+                "Adversarial generative AI",
+                "Algorithmic bias",
+                "Multilingual disparities"
+              ]
+            }
+          ],
+          "id": "unit-5--07-misinformation-retrieval-detection",
+          "plain": "Unit V Web Search, Mining & Privacy-Aware Retrieval Misinformation Retrieval & Detection Retrieval Working Query Formation Multi-Source Crawling Candidate Filtering Evidence Collection Misinformation Detection Pipeline Claim Extraction Source Reputation Evaluation Evidence Verify & Stance Detection Content & Style Analysis Classification Label Output Key Tech to Identify Unreliable Info Fact-check database NLP and stance detection ML and DL classifiers Source credibility & provenance analysis Evidence-based retrieval Multimedia & deepfake verification Challenges High information velocity Massive scale and modality breadth Context dependent Breaking news problem Adversarial generative AI Algorithmic bias Multilingual disparities"
+        },
+        {
+          "num": "08",
+          "title": "Privacy-Aware Search",
+          "blocks": [
+            {
+              "kind": "cons",
+              "label": "Major Threats",
+              "items": [
+                "Identity disclosure",
+                "Query disclosure",
+                "Location tracking",
+                "Search history profiling",
+                "Data leaks"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Anonymization Techniques",
+              "items": [
+                "Data masking",
+                "Generalization",
+                "Suppression",
+                "Pseudonymization",
+                "Differential privacy"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Working",
+              "steps": [
+                "Query Submit",
+                "Query Processing",
+                "Anonymization",
+                "Search Execution & Retrieval",
+                "Result Delivery"
+              ]
+            }
+          ],
+          "id": "unit-5--08-privacy-aware-search",
+          "plain": "Unit V Web Search, Mining & Privacy-Aware Retrieval Privacy-Aware Search Major Threats Identity disclosure Query disclosure Location tracking Search history profiling Data leaks Anonymization Techniques Data masking Generalization Suppression Pseudonymization Differential privacy Working Query Submit Query Processing Anonymization Search Execution & Retrieval Result Delivery"
+        },
+        {
+          "num": "09",
+          "title": "Fair Ranking",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Working",
+              "steps": [
+                "Input",
+                "Retrieve Candidates",
+                "Relevance Scoring",
+                "Fairness Evaluation",
+                "Re-Ranking",
+                "Final Result"
+              ]
+            }
+          ],
+          "id": "unit-5--09-fair-ranking",
+          "plain": "Unit V Web Search, Mining & Privacy-Aware Retrieval Fair Ranking Working Input Retrieve Candidates Relevance Scoring Fairness Evaluation Re-Ranking Final Result"
+        }
+      ]
+    },
+    {
+      "id": "unit-6",
+      "roman": "Unit VI",
+      "title": "Advanced & Emerging Retrieval Systems",
+      "accent": "#fb7185",
+      "topics": [
+        {
+          "num": "01",
+          "title": "Federated Search & Source Selection",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Process",
+              "steps": [
+                "User Query",
+                "Source Selection",
+                "Query Distribution",
+                "Result Retrieval",
+                "Result Merging",
+                "Unified List"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Techniques",
+              "items": [
+                "Database selection",
+                "Query routing",
+                "Collection statistics",
+                "Result merging",
+                "Rank aggregation"
+              ]
+            }
+          ],
+          "id": "unit-6--01-federated-search-source-selection",
+          "plain": "Unit VI Advanced & Emerging Retrieval Systems Federated Search & Source Selection Process User Query Source Selection Query Distribution Result Retrieval Result Merging Unified List Techniques Database selection Query routing Collection statistics Result merging Rank aggregation"
+        },
+        {
+          "num": "02",
+          "title": "Multimedia Retrieval",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Image Retrieval (CBIR)",
+              "items": [
+                "Color histogram",
+                "Texture analysis",
+                "Shape analysis",
+                "CNN / Deep embeddings"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Audio Retrieval",
+              "items": [
+                "Pitch, frequency & amplitude",
+                "MFCC (Mel-Frequency Cepstral Coefficients)",
+                "Audio fingerprinting"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Video Retrieval",
+              "items": [
+                "Shot detection",
+                "Keyframe extraction",
+                "Object / action detection",
+                "Speech recognition (ASR)"
+              ]
+            },
+            {
+              "kind": "table",
+              "label": "Comparison Across Modalities",
+              "headers": [
+                "Input Media",
+                "Core Features",
+                "Processing",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "Image",
+                  "Color, texture, shape, ViT/CLIP",
+                  "Segmentation & feature extraction",
+                  "Google Lens / Reverse Image"
+                ],
+                [
+                  "Audio",
+                  "MFCCs, pitch, spectrogram peaks",
+                  "STFT & acoustic fingerprinting / ASR",
+                  "Shazam / Voice clip search"
+                ],
+                [
+                  "Video",
+                  "Keyframes, motion, audio & captions",
+                  "Shot boundary + multimodal fusion",
+                  "YouTube moment search"
+                ]
+              ]
+            }
+          ],
+          "id": "unit-6--02-multimedia-retrieval",
+          "plain": "Unit VI Advanced & Emerging Retrieval Systems Multimedia Retrieval Image Retrieval (CBIR) Color histogram Texture analysis Shape analysis CNN / Deep embeddings Audio Retrieval Pitch, frequency & amplitude MFCC (Mel-Frequency Cepstral Coefficients) Audio fingerprinting Video Retrieval Shot detection Keyframe extraction Object / action detection Speech recognition (ASR) Comparison Across Modalities Input Media Core Features Processing Example Image Color, texture, shape, ViT/CLIP Segmentation & feature extraction Google Lens / Reverse Image Audio MFCCs, pitch, spectrogram peaks STFT & acoustic fingerprinting / ASR Shazam / Voice clip search Video Keyframes, motion, audio & captions Shot boundary + multimodal fusion YouTube moment search"
+        },
+        {
+          "num": "03",
+          "title": "Knowledge Graphs & Semantic Search",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Knowledge Graph Components",
+              "items": [
+                "Node (Entity)",
+                "Edge (Relationship)",
+                "Attribute (Property)"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Semantic Search Process",
+              "steps": [
+                "User Query",
+                "Query Understanding (Intent / NER)",
+                "Semantic Representation (Embeddings / KG)",
+                "Similarity Matching",
+                "Ranking"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Techniques",
+              "items": [
+                "NLP & Transformers",
+                "Word / Sentence embeddings",
+                "Knowledge graphs",
+                "Named Entity Recognition (NER)"
+              ]
+            }
+          ],
+          "id": "unit-6--03-knowledge-graphs-semantic-search",
+          "plain": "Unit VI Advanced & Emerging Retrieval Systems Knowledge Graphs & Semantic Search Knowledge Graph Components Node (Entity) Edge (Relationship) Attribute (Property) Semantic Search Process User Query Query Understanding (Intent / NER) Semantic Representation (Embeddings / KG) Similarity Matching Ranking Techniques NLP & Transformers Word / Sentence embeddings Knowledge graphs Named Entity Recognition (NER)"
+        },
+        {
+          "num": "04",
+          "title": "RAG (Retrieval-Augmented Generation)",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Process",
+              "steps": [
+                "User Query",
+                "Query Embedding",
+                "Information Retrieval",
+                "Context Extraction",
+                "Context Augmentation",
+                "Response Generation"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Core Components",
+              "items": [
+                "Knowledge base",
+                "Embedding model",
+                "Vector database",
+                "Retriever",
+                "Prompt template",
+                "LLM"
+              ]
+            }
+          ],
+          "id": "unit-6--04-rag-retrieval-augmented-generation",
+          "plain": "Unit VI Advanced & Emerging Retrieval Systems RAG (Retrieval-Augmented Generation) Process User Query Query Embedding Information Retrieval Context Extraction Context Augmentation Response Generation Core Components Knowledge base Embedding model Vector database Retriever Prompt template LLM"
+        },
+        {
+          "num": "05",
+          "title": "AI-Powered Search",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Process",
+              "steps": [
+                "User Query",
+                "NLP & Query Understanding",
+                "Hybrid Retrieval",
+                "AI Ranking",
+                "Results / LLM Answer"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Technologies",
+              "items": [
+                "NLP",
+                "Machine Learning (LTR)",
+                "Deep Learning / Transformers",
+                "Knowledge Graphs",
+                "Vector Embeddings",
+                "Large Language Models (LLMs)"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Key Techniques",
+              "items": [
+                "Query understanding",
+                "Semantic search",
+                "Personalized search",
+                "Intelligent ranking",
+                "Natural language answer generation"
+              ]
+            }
+          ],
+          "id": "unit-6--05-ai-powered-search",
+          "plain": "Unit VI Advanced & Emerging Retrieval Systems AI-Powered Search Process User Query NLP & Query Understanding Hybrid Retrieval AI Ranking Results / LLM Answer Technologies NLP Machine Learning (LTR) Deep Learning / Transformers Knowledge Graphs Vector Embeddings Large Language Models (LLMs) Key Techniques Query understanding Semantic search Personalized search Intelligent ranking Natural language answer generation"
+        },
+        {
+          "num": "06",
+          "title": "Collaborative Filtering",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Process",
+              "steps": [
+                "Collect User-Item Data (Ratings, Clicks, Buys)",
+                "Compute User / Item Similarities (Cosine / Pearson / SVD)",
+                "Predict Missing Ratings (Weighted Average)",
+                "Recommend Top Items (Highest Predicted Score)"
+              ]
+            },
+            {
+              "kind": "table",
+              "label": "Memory-Based CF: User-Based vs. Item-Based",
+              "headers": [
+                "Feature",
+                "User-Based CF",
+                "Item-Based CF"
+              ],
+              "rows": [
+                [
+                  "Similarity Computed Between",
+                  "Pairs of users (rows)",
+                  "Pairs of items (columns)"
+                ],
+                [
+                  "Core Idea",
+                  "Users like you also liked X",
+                  "Items similar to ones you liked"
+                ],
+                [
+                  "Stability & Scalability",
+                  "Less stable (user tastes change fast)",
+                  "More stable & scalable offline"
+                ]
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Model-Based CF & Example Rating Matrix",
+              "items": [
+                "Matrix Factorization / SVD",
+                "Rating Matrix: Users A, B, C × Items (e.g., Avengers, Iron Man, Spider-Man)"
+              ]
+            },
+            {
+              "kind": "formulas",
+              "label": "Core Formulas",
+              "items": [
+                {
+                  "name": "Cosine Similarity",
+                  "tex": "\\text{sim}(u, v) = \\frac{\\vec{r}_u \\cdot \\vec{r}_v}{\\|\\vec{r}_u\\|\\,\\|\\vec{r}_v\\|}"
+                },
+                {
+                  "name": "Rating Prediction",
+                  "tex": "\\hat{r}_{u,i} = \\bar{r}_u + \\frac{\\sum_{v \\in N_u} \\text{sim}(u,v)\\,(r_{v,i} - \\bar{r}_v)}{\\sum_{v \\in N_u} |\\text{sim}(u,v)|}"
+                }
+              ]
+            }
+          ],
+          "id": "unit-6--06-collaborative-filtering",
+          "plain": "Unit VI Advanced & Emerging Retrieval Systems Collaborative Filtering Process Collect User-Item Data (Ratings, Clicks, Buys) Compute User / Item Similarities (Cosine / Pearson / SVD) Predict Missing Ratings (Weighted Average) Recommend Top Items (Highest Predicted Score) Memory-Based CF: User-Based vs. Item-Based Feature User-Based CF Item-Based CF Similarity Computed Between Pairs of users (rows) Pairs of items (columns) Core Idea Users like you also liked X Items similar to ones you liked Stability & Scalability Less stable (user tastes change fast) More stable & scalable offline Model-Based CF & Example Rating Matrix Matrix Factorization / SVD Rating Matrix: Users A, B, C × Items (e.g., Avengers, Iron Man, Spider-Man) Core Formulas Cosine Similarity \\text{sim}(u, v) = \\frac{\\vec{r}_u \\cdot \\vec{r}_v}{\\|\\vec{r}_u\\|\\,\\|\\vec{r}_v\\|} Rating Prediction \\hat{r}_{u,i} = \\bar{r}_u + \\frac{\\sum_{v \\in N_u} \\text{sim}(u,v)\\,(r_{v,i} - \\bar{r}_v)}{\\sum_{v \\in N_u} |\\text{sim}(u,v)|}"
+        },
+        {
+          "num": "07",
+          "title": "Hybrid Filtering",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "Process",
+              "steps": [
+                "User & Item Data",
+                "Content-Based Engine + Collaborative Engine",
+                "Hybrid Combiner",
+                "Top-K Recommendations"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Types",
+              "items": [
+                "Weighted hybrid",
+                "Switching hybrid",
+                "Mixed hybrid",
+                "Feature combination hybrid",
+                "Cascade hybrid"
+              ]
+            }
+          ],
+          "id": "unit-6--07-hybrid-filtering",
+          "plain": "Unit VI Advanced & Emerging Retrieval Systems Hybrid Filtering Process User & Item Data Content-Based Engine + Collaborative Engine Hybrid Combiner Top-K Recommendations Types Weighted hybrid Switching hybrid Mixed hybrid Feature combination hybrid Cascade hybrid"
+        },
+        {
+          "num": "08",
+          "title": "CARS (Context-Aware Recommender Systems)",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Context Types",
+              "items": [
+                "Time",
+                "Location",
+                "Weather",
+                "Device",
+                "Activity",
+                "Social context"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Process",
+              "steps": [
+                "User Preferences (History / Likes) + Contextual Signals (Time / Location)",
+                "Context Analysis + Recommender",
+                "Situation-Aware Results"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Approaches",
+              "items": [
+                "Contextual pre-filtering",
+                "Contextual post-filtering",
+                "Contextual modeling"
+              ]
+            },
+            {
+              "kind": "pros",
+              "label": "Pros",
+              "items": [
+                "Higher situational relevance",
+                "Adapts dynamically to changing needs",
+                "Improves user engagement & satisfaction"
+              ]
+            },
+            {
+              "kind": "cons",
+              "label": "Cons",
+              "items": [
+                "Privacy risks (continuous GPS / activity tracking)",
+                "Context inaccuracy (noisy GPS or wrong mood inference)",
+                "Higher algorithmic & data-collection complexity"
+              ]
+            }
+          ],
+          "id": "unit-6--08-cars-context-aware-recommender-systems",
+          "plain": "Unit VI Advanced & Emerging Retrieval Systems CARS (Context-Aware Recommender Systems) Context Types Time Location Weather Device Activity Social context Process User Preferences (History / Likes) + Contextual Signals (Time / Location) Context Analysis + Recommender Situation-Aware Results Approaches Contextual pre-filtering Contextual post-filtering Contextual modeling Pros Higher situational relevance Adapts dynamically to changing needs Improves user engagement & satisfaction Cons Privacy risks (continuous GPS / activity tracking) Context inaccuracy (noisy GPS or wrong mood inference) Higher algorithmic & data-collection complexity"
+        },
+        {
+          "num": "09",
+          "title": "Bias & Fairness in Search & Ranking",
+          "blocks": [
+            {
+              "kind": "tags",
+              "label": "Bias Types",
+              "items": [
+                "Data bias",
+                "Popularity bias",
+                "Position bias",
+                "Algorithmic bias",
+                "Representation bias"
+              ]
+            },
+            {
+              "kind": "flow",
+              "label": "Bias Propagation Loop",
+              "steps": [
+                "Biased Historical Data",
+                "Ranking Model Learns Skewed Patterns",
+                "Biased Top Results",
+                "Skewed User Clicks (Feedback Loop)"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Fairness Principles",
+              "items": [
+                "Equal opportunity",
+                "Non-discrimination",
+                "Representation",
+                "Transparency",
+                "Accountability"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Mitigation Techniques",
+              "items": [
+                "Balanced & representative training data",
+                "Fair ranking / re-ranking algorithms",
+                "Regular bias auditing",
+                "Diversity-aware ranking",
+                "Human oversight (HITL)"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "Key Domains",
+              "items": [
+                "Job portals",
+                "E-commerce",
+                "News & Search"
+              ]
+            }
+          ],
+          "id": "unit-6--09-bias-fairness-in-search-ranking",
+          "plain": "Unit VI Advanced & Emerging Retrieval Systems Bias & Fairness in Search & Ranking Bias Types Data bias Popularity bias Position bias Algorithmic bias Representation bias Bias Propagation Loop Biased Historical Data Ranking Model Learns Skewed Patterns Biased Top Results Skewed User Clicks (Feedback Loop) Fairness Principles Equal opportunity Non-discrimination Representation Transparency Accountability Mitigation Techniques Balanced & representative training data Fair ranking / re-ranking algorithms Regular bias auditing Diversity-aware ranking Human oversight (HITL) Key Domains Job portals E-commerce News & Search"
+        },
+        {
+          "num": "10",
+          "title": "Filter Bubbles & Transparency",
+          "blocks": [
+            {
+              "kind": "flow",
+              "label": "How Filter Bubbles Form",
+              "steps": [
+                "User Activity (Clicks, Watch Time)",
+                "Personalization Model (Learns Narrow Profile)",
+                "Repetitive Recommendations (Serves Similar Items Only)",
+                "Filter Bubble (Low Diversity / Isolation)"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "How to Reduce Filter Bubbles",
+              "items": [
+                "Diversity-aware recommendations",
+                "User control",
+                "Exploration-based recommendations",
+                "Transparent explanations",
+                "Multi-source exposure"
+              ]
+            },
+            {
+              "kind": "tags",
+              "label": "How to Improve Transparency",
+              "items": [
+                "Explainable AI (XAI: LIME, SHAP)",
+                "Ranking explanations",
+                "Algorithm auditing",
+                "User feedback controls",
+                "Clear privacy & data policies"
+              ]
+            }
+          ],
+          "id": "unit-6--10-filter-bubbles-transparency",
+          "plain": "Unit VI Advanced & Emerging Retrieval Systems Filter Bubbles & Transparency How Filter Bubbles Form User Activity (Clicks, Watch Time) Personalization Model (Learns Narrow Profile) Repetitive Recommendations (Serves Similar Items Only) Filter Bubble (Low Diversity / Isolation) How to Reduce Filter Bubbles Diversity-aware recommendations User control Exploration-based recommendations Transparent explanations Multi-source exposure How to Improve Transparency Explainable AI (XAI: LIME, SHAP) Ranking explanations Algorithm auditing User feedback controls Clear privacy & data policies"
+        }
+      ]
+    }
+  ]
+}
